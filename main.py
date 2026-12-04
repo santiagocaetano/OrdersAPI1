@@ -1,4 +1,11 @@
 from fastapi import FastAPI
+from passlib.context import CryptContext
+from dotenv import load_dotenv
+import os
+
+load_dotenv() # Carrega todas as variaveis de ambiente 
+SECRET_KEY = os.getenv("SECRET_KEY")
+CRYPT_CONTEXT = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 app = FastAPI()
 
